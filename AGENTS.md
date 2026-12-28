@@ -62,3 +62,18 @@ The project follows the `src` layout:
 - Keep changes focused on the assignment requirements.
 - Preserve existing Git history and do not rewrite commits.
 - Ask for clarification before making destructive changes.
+## 6. Verification Workflow
+
+Before completing a change, run the following checks:
+
+1. Run automated tests:
+   `uv run pytest --cov=web_info_extractor --cov-branch --cov-report=term-missing`
+2. Check code quality:
+   `uv run ruff check .`
+3. Check formatting:
+   `uv run ruff format --check .`
+4. Run pre-commit hooks:
+   `uv run pre-commit run --all-files`
+
+All tests and checks must pass before changes are considered complete.
+Keep test coverage high and add tests for new behavior and error handling.
